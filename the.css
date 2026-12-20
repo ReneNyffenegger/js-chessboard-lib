@@ -1,0 +1,65 @@
+.chess-board {
+   display: grid;
+/* Reserve a narrow border for coordinates around the square board. */
+   grid-template-columns: 1.5em repeat(8, minmax(0, 1fr)) 1.5em;
+   grid-template-rows   : 1.5em repeat(8, minmax(0, 1fr)) 1.5em;
+   width: min(100%, 560px);
+   aspect-ratio: 1;
+/* Frame the coordinates without changing the board's outer size. */
+   box-sizing: border-box;
+   border: 1px solid #555;
+}
+
+.chess-board-frame {
+/* Draw a separate frame around the playing squares. */
+   grid-area: 2 / 2 / 10 / 10;
+   z-index: 1;
+   border: 1px solid #555;
+   pointer-events: none;
+}
+
+
+.chess-coordinate { /* Center the file and rank labels in the board's border. */
+   display: grid;
+   place-items: center;
+   font: 14px sans-serif;
+   color: #888;
+}
+
+.chess-square {
+   position: relative;
+   display : grid;
+   place-items: center;
+   min-width: 0;
+
+/* Allow squares to fit their grid tracks regardless of piece size. */
+/* min-height: 0; */
+   padding: 0;
+   border : 0;
+/* font-size: clamp(24px, 7vw, 52px); */
+/* line-height: 1; */
+/* Empty squares keep the default cursor. */
+   cursor: default;
+}
+
+/* Show a pointer only on squares containing a piece. */
+.chess-square.occupied { cursor: pointer; }
+
+.chess-square.light         { background: #f0d9b5; }
+.chess-square.dark          { background: #b58863; }
+.chess-square.selected      { background: #e9cf54; }
+.chess-square.destination   { box-shadow: inset 0 0 0 5px #719b4c; }
+.chess-square:focus-visible { outline: 3px solid #222; outline-offset: -3px; }
+
+/* Leave a little space around each piece within its square. */
+.chess-square img {
+   width : 85%;
+   height: 85%;
+}
+
+.chess-promotion-piece img {
+/* Keep promotion choices compact and recognizable. */
+   display: block;
+   width: 36px;
+   height: 36px;
+}
